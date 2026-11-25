@@ -1,0 +1,15 @@
+ca-certificates
+curl
+tzdata
+sqlite3
+libturbojpeg
+ffmpeg
+libssl3t64
+zlib1g
+libbz2-1.0
+libsqlite3-0
+libffi8
+liblzma5
+libzstd1
+libuuid1
+libexpat1

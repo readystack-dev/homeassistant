@@ -1,0 +1,104 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "0.10.6-2ubuntu0.6",
+      "package": "libssh-4",
+      "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    },
+    {
+      "min_version": "0.10.6-2ubuntu0.6",
+      "package": "libssh-gcrypt-4",
+      "reason": "USN-9187-1: libssh-gcrypt-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    }
+  ],
+  "build_method": "source-rebuild-python",
+  "chain_id": 1215,
+  "dep_bumps": [],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_packages": [
+    "ca-certificates",
+    "curl",
+    "tzdata",
+    "sqlite3",
+    "libturbojpeg",
+    "ffmpeg",
+    "libssl3t64",
+    "zlib1g",
+    "libbz2-1.0",
+    "libsqlite3-0",
+    "libffi8",
+    "liblzma5",
+    "libzstd1",
+    "libuuid1",
+    "libexpat1"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "homeassistant",
+  "source": {
+    "build_packages": [
+      "g++",
+      "gcc",
+      "libc6-dev",
+      "make",
+      "pkg-config",
+      "git",
+      "ca-certificates",
+      "curl",
+      "xz-utils",
+      "libturbojpeg0-dev",
+      "zlib1g-dev",
+      "libffi-dev",
+      "libssl-dev"
+    ],
+    "builder_image": "ubuntu:24.04",
+    "commit": "ff5d56b825a0fb66b03d01bc297d49e206cdaba3",
+    "commit_epoch": 1794859378,
+    "extra_pip": [
+      "homeassistant==2026.11.2",
+      "home-assistant-frontend==20261028.6"
+    ],
+    "pip_constraints_sha256": "d7f1647f03e911b19e1e7bef48edae2765156374a5c0860bc427a00303401e30",
+    "pip_constraints_url": "https://raw.githubusercontent.com/home-assistant/core/2026.11.2/homeassistant/package_constraints.txt",
+    "pip_wheel_args": [
+      "--prefer-binary"
+    ],
+    "python_runtime": {
+      "patches": [
+        {
+          "commit": "7d9da9208fc3dc126bebca6844dfe312afc43c34",
+          "name": "cpython-3.14.10-7d9da92-fips-hashlib.diff",
+          "python_version": "3.14.10",
+          "sha256": "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d",
+          "url": "https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.diff",
+          "why": "CVE-2026-119170 is a hashlib FIPS-property regression in CPython 3.14.10 only; python.org has released no 3.14.11, so the fix is taken as upstream's own commit 7d9da92 from the 3.14 branch (gh-160923 / PR #160984, 2026-11-06), applied unmodified before configure. Owner policy 2026-11-17: apply upstream's exact fix commit ourselves rather than wait, and never hand-write a fix. The sha256 is of the commit's .diff as GitHub serves it (read 2026-11-17)."
+        }
+      ],
+      "provider": "ubuntu-source",
+      "sha256": "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
+      "version": "3.14.10"
+    },
+    "python_version": "3.14",
+    "ref": "2026.11.2",
+    "repo": "https://github.com/home-assistant/core",
+    "requirements_exclude": [],
+    "requirements_file": "requirements.txt",
+    "source_date_epoch": 1795543232,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release 2026.11.2-CE-ubuntu24.04-r3 was cut (2026-11-24T18:00:32Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff5d56b825a0, dated 2026-11-16T20:02:58Z (source.commit_epoch).",
+    "wheel_requires_overrides": []
+  },
+  "version": "2026.11.2"
+}
