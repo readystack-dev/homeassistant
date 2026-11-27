@@ -6,13 +6,13 @@
 
 # Home Assistant: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/homeassistant:2026.11.2-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [2026.11.2-CE-ubuntu24.04-r3](https://github.com/readystack-dev/homeassistant/releases/tag/2026.11.2-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/homeassistant:2026.11.2-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/homeassistant/tags), manifest digest `sha256:c4bb2f2b3722097e6a6123b7a658f29bc631353e5957226004b0d28e1653bf8e`
+- Release: [2026.11.3-CE-ubuntu24.04-r1](https://github.com/readystack-dev/homeassistant/releases/tag/2026.11.3-CE-ubuntu24.04-r1)
+- Image: [`docker.io/readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r1`](https://hub.docker.com/r/readystack/homeassistant/tags), manifest digest `sha256:d19713296b5fe5fba47c3cc8b9a4d7785c2358e961358427b7ad3c782cbc794c`
 - Product page: https://readystack.dev/products/homeassistant
 - Source and build recipe: https://readystack.dev/products/homeassistant/recipe
-- Build trail: https://readystack.dev/products/homeassistant/trail/2026.11.2-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/homeassistant/trail/2026.11.3-CE-ubuntu24.04-r1
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=homeassistant
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/home-assistant/c
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-24 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-11-27 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 207 packages with copyleft licences (GPL, LGPL, MPL), 203 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`homeassistant`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-24; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-11-27; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/homeassistant.
@@ -45,7 +45,7 @@ Home Assistant is distributed under its upstream licence (Apache-2.0 AND GPL-3.0
 
 ## Download
 
-From the [2026.11.2-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/homeassistant/releases/tag/2026.11.2-CE-ubuntu24.04-r3): `ReadyStack-homeassistant-2026.11.2-CE-ubuntu24.04-r3.tar.gz` (698.5 MB), SHA-256 `d86bf74d1094292cd00461effa6fb0343607d683c3ee879dec167778ce68d0f0`.
+From the [2026.11.3-CE-ubuntu24.04-r1 release](https://github.com/readystack-dev/homeassistant/releases/tag/2026.11.3-CE-ubuntu24.04-r1): `ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.tar.gz` (698.6 MB), SHA-256 `6a0be273d304d65b287ebfaf9386cd17b1fb3d324581002754fcd92e47f7b23d`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-homeassistant-2026.11.2-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-homeassistant-2026.11.2-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.rebuild.json.sigstore ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-homeassistant-2026.11.2-CE-ubuntu24.04-r3.tar.gz
-cd 2026.11.2-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.tar.gz
+cd 2026.11.3-CE-ubuntu24.04-r1
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-homeassistant-2026.11.2-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

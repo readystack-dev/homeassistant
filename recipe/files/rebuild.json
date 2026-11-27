@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795543232,
-    "tree_hash": "sha256:2edfb25f3f755f2ece5c531e9abbe675b65ecbe285969e5ab0a6c7b601d735bf"
+    "source_date_epoch": 1795576392,
+    "tree_hash": "sha256:49486f1cf4cb9f5cdcd34e9aab6bd09690dba163091b40b03f8ce1364433d86a"
   },
   "probe": {
     "http_path": "/manifest.json",
@@ -26,8 +26,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:438caf1dacea361965ecdbdaa6b39ff4030185f14273223402b5fb268beb6609",
-    "image_manifest_digest": "sha256:c4bb2f2b3722097e6a6123b7a658f29bc631353e5957226004b0d28e1653bf8e",
-    "name": "docker.io/readystack/homeassistant:2026.11.2-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:7b4f66699d5b821350c3335426c90a4082e2c933d7f44b18c445b63062b6d092",
+    "image_manifest_digest": "sha256:d19713296b5fe5fba47c3cc8b9a4d7785c2358e961358427b7ad3c782cbc794c",
+    "name": "docker.io/readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r1"
   }
 }

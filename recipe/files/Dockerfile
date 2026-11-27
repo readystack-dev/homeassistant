@@ -5,7 +5,7 @@
 # build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries (debs the scan
 # sees, apt fixes). The runtime takes /usr/local from this stage and none of the toolchain.
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cpython
-ARG SOURCE_DATE_EPOCH=1795543232
+ARG SOURCE_DATE_EPOCH=1795576392
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/python/debs/ /tmp/cpython-debs/
 COPY vendored/python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
@@ -47,7 +47,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     ldconfig && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795543232
+ARG SOURCE_DATE_EPOCH=1795576392
 RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homeassistant && \
     mkdir -p /config && chown -R homeassistant:homeassistant /config && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -56,16 +56,20 @@ RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homea
 COPY --from=pydeps /deps /usr/local
 RUN rm -rf /usr/local/lib/python3.14/site-packages/pip /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.14; chown -R homeassistant:homeassistant /config /usr/local
 LABEL org.opencontainers.image.title="Home Assistant"
-LABEL org.opencontainers.image.version="2026.11.2-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="2026.11.3-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND GPL-2.0-or-later"
-LABEL org.opencontainers.image.source="https://github.com/home-assistant/core"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/homeassistant"
 LABEL org.opencontainers.image.description="Open source home automation that puts local control and privacy first"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="homeassistant"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-python"
 LABEL readystack.license.notice="Contains hass-nabucasa and snitun (GPL-3.0), PyRIC (GPL-3.0) and mutagen (GPL-2.0-or-later); corresponding source is provided in the shipped archive"
-LABEL org.opencontainers.image.revision="ff5d56b825a0fb66b03d01bc297d49e206cdaba3"
+LABEL org.opencontainers.image.revision="92da9f154079459b9e547126f9bd9fce726de16a"
+LABEL readystack.upstream.source="https://github.com/home-assistant/core"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/homeassistant"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/homeassistant#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 HEALTHCHECK --interval=5s --timeout=30s --start-period=45s \
   CMD curl -fsS -o /dev/null http://127.0.0.1:8123/manifest.json || exit 1
 USER homeassistant
