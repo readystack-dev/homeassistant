@@ -4,8 +4,8 @@
 # CPython 3.14.10 COMPILED HERE, offline, from python.org's tarball (sha256 re-checked) and the vendored
 # build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries (debs the scan
 # sees, apt fixes). The runtime takes /usr/local from this stage and none of the toolchain.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cpython
-ARG SOURCE_DATE_EPOCH=1795576392
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
+ARG SOURCE_DATE_EPOCH=1796190718
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/python/debs/ /tmp/cpython-debs/
 COPY vendored/python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
@@ -35,7 +35,7 @@ FROM cpython AS pydeps
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY vendored/wheelhouse /wheelhouse
 RUN pip install --no-index --no-cache-dir --no-compile --find-links=/wheelhouse -c /wheelhouse/constraints.txt -r /wheelhouse/requirements.lock --target=/deps
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/usr/local LANG=C.UTF-8
 COPY --from=cpython /usr/local/ /usr/local/
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
@@ -47,7 +47,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     ldconfig && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795576392
+ARG SOURCE_DATE_EPOCH=1796190718
 RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homeassistant && \
     mkdir -p /config && chown -R homeassistant:homeassistant /config && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -56,7 +56,7 @@ RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homea
 COPY --from=pydeps /deps /usr/local
 RUN rm -rf /usr/local/lib/python3.14/site-packages/pip /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.14; chown -R homeassistant:homeassistant /config /usr/local
 LABEL org.opencontainers.image.title="Home Assistant"
-LABEL org.opencontainers.image.version="2026.11.3-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="2026.11.3-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.licenses="Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND GPL-2.0-or-later"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/homeassistant"
 LABEL org.opencontainers.image.description="Open source home automation that puts local control and privacy first"

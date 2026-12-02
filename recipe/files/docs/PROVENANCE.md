@@ -1,4 +1,4 @@
-# Provenance — Home Assistant (`2026.11.3-CE-ubuntu24.04-r1`)
+# Provenance — Home Assistant (`2026.11.3-CE-ubuntu24.04-r2`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -14,18 +14,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-python`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from the vendored upstream release artifact, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795576392` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190718` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r1` — index digest `sha256:7b7266d03cece7b484759b0d46f3cfe997eb5afc5d25b3005324dca6b322c332` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:d19713296b5fe5fba47c3cc8b9a4d7785c2358e961358427b7ad3c782cbc794c` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r2` — index digest `sha256:32e6eef721eb8a06afec61023d4051db3b16c258eee3cdaebcad4e0a92306bd0` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:907cc6188251cfe60fa9207a34f419c1f394ab7f8f4646024157374e32395135` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r1`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/homeassistant:2026.11.3-CE-ubuntu24.04-r2`
 
 ## Pinned inputs, and why
 
@@ -33,5 +33,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.trail.json`, published beside this archive and signed with the release key (`ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r1.trail.json.sigstore`), and readable at https://readystack.dev/products/homeassistant/trail/2026.11.3-CE-ubuntu24.04-r1.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-homeassistant-2026.11.3-CE-ubuntu24.04-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/homeassistant/trail/2026.11.3-CE-ubuntu24.04-r2.
 
