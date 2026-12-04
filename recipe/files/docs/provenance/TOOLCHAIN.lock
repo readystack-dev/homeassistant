@@ -12,7 +12,7 @@
     }
   ],
   "build_method": "source-rebuild-python",
-  "chain_id": 1351,
+  "chain_id": 1445,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -64,14 +64,14 @@
       "libssl-dev"
     ],
     "builder_image": "ubuntu:24.04",
-    "commit": "92da9f154079459b9e547126f9bd9fce726de16a",
-    "commit_epoch": 1795466859,
+    "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
+    "commit_epoch": 1796237741,
     "extra_pip": [
-      "homeassistant==2026.11.3",
-      "home-assistant-frontend==20261028.8"
+      "homeassistant==2026.12.0",
+      "home-assistant-frontend==20261125.4"
     ],
-    "pip_constraints_sha256": "cf1de9c4cd9ff73ae2a09e8dce0c1989734eeb81ce5c4f91d022c57a5b81ada7",
-    "pip_constraints_url": "https://raw.githubusercontent.com/home-assistant/core/2026.11.3/homeassistant/package_constraints.txt",
+    "pip_constraints_sha256": "f11d7dd88fdcdcec189913b57e43f28675b81cca7a65c44b49294b78bf7c3aa8",
+    "pip_constraints_url": "https://raw.githubusercontent.com/home-assistant/core/2026.12.0/homeassistant/package_constraints.txt",
     "pip_wheel_args": [
       "--prefer-binary"
     ],
@@ -91,14 +91,14 @@
       "version": "3.14.10"
     },
     "python_version": "3.14",
-    "ref": "2026.11.3",
+    "ref": "2026.12.0",
     "repo": "https://github.com/home-assistant/core",
     "requirements_exclude": [],
     "requirements_file": "requirements.txt",
-    "source_date_epoch": 1796190718,
+    "source_date_epoch": 1796330889,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 2026.11.3-CE-ubuntu24.04-r2 was cut (2026-12-02T05:51:58Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 92da9f154079, dated 2026-11-23T20:47:39Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r1 was cut (2026-12-03T20:48:09Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
     "wheel_requires_overrides": []
   },
-  "version": "2026.11.3"
+  "version": "2026.12.0"
 }

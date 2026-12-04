@@ -18,7 +18,7 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
       build-essential pkg-config xz-utils libssl-dev zlib1g-dev libbz2-dev libsqlite3-dev libffi-dev liblzma-dev libzstd-dev uuid-dev libexpat1-dev libncurses-dev libreadline-dev && \
     mkdir -p /debs && (cp /var/cache/apt/archives/*.deb /debs/ 2>/dev/null || true) && echo "vendored $(ls -1 /debs/*.deb 2>/dev/null | wc -l) CPython build debs"
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796190718
+ARG SOURCE_DATE_EPOCH=1796330889
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY --from=cpython-debs /debs /tmp/cpython-debs
 COPY --from=cpython-src /vendored-python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
@@ -49,19 +49,19 @@ ENV DEBIAN_FRONTEND=noninteractive PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN apt-get update && apt-get install -y --no-install-recommends netbase tzdata g++ gcc libc6-dev make pkg-config git ca-certificates curl xz-utils libturbojpeg0-dev zlib1g-dev libffi-dev libssl-dev && rm -rf /var/lib/apt/lists/*
 RUN python --version && python -m pip --version
 WORKDIR /src
-RUN git clone --depth 1 --branch 2026.11.3 -q https://github.com/home-assistant/core . && test "$(git rev-parse HEAD)" = 92da9f154079459b9e547126f9bd9fce726de16a
+RUN git clone --depth 1 --branch 2026.12.0 -q https://github.com/home-assistant/core . && test "$(git rev-parse HEAD)" = 7574142344f54a1d052918c7ecb7c5172f2a7dcb
 # upstream's pinned constraints file is the base; dep_bumps replace matching lines.
-RUN mkdir -p /wheelhouse && curl -fsSL https://raw.githubusercontent.com/home-assistant/core/2026.11.3/homeassistant/package_constraints.txt -o /wheelhouse/upstream-constraints.txt && echo 'cf1de9c4cd9ff73ae2a09e8dce0c1989734eeb81ce5c4f91d022c57a5b81ada7  /wheelhouse/upstream-constraints.txt' | sha256sum -c - && \
+RUN mkdir -p /wheelhouse && curl -fsSL https://raw.githubusercontent.com/home-assistant/core/2026.12.0/homeassistant/package_constraints.txt -o /wheelhouse/upstream-constraints.txt && echo 'f11d7dd88fdcdcec189913b57e43f28675b81cca7a65c44b49294b78bf7c3aa8  /wheelhouse/upstream-constraints.txt' | sha256sum -c - && \
     cp /wheelhouse/upstream-constraints.txt /wheelhouse/constraints.txt && \
     echo "constraints: $(wc -l < /wheelhouse/constraints.txt) pins"
 RUN grep -vE '^[[:space:]]*(-c|--constraint)([[:space:]]|=)' requirements.txt > .kitforge-req.txt
 RUN python -m pip install --upgrade pip==26.2.2 setuptools==84.2.1 wheel==0.48.0 packaging==26.3
-RUN pip wheel --prefer-binary --wheel-dir /wheelhouse -c /wheelhouse/constraints.txt -r .kitforge-req.txt homeassistant==2026.11.3 home-assistant-frontend==20261028.8
+RUN pip wheel --prefer-binary --wheel-dir /wheelhouse -c /wheelhouse/constraints.txt -r .kitforge-req.txt homeassistant==2026.12.0 home-assistant-frontend==20261125.4
 # determinism belt: freeze the resolved set so the offline install is byte-reproducible.
 # extra_pip MUST be here too (not just in `pip wheel` above): the offline runtime installs
 # from requirements.lock (the freeze below), so an extra_pip runtime dep that is wheeled but
 # NOT in this lock-gen install is silently dropped from the final image.
-RUN pip install --no-index --no-cache-dir --find-links /wheelhouse -c /wheelhouse/constraints.txt -r .kitforge-req.txt homeassistant==2026.11.3 home-assistant-frontend==20261028.8 --target /tmp/r && \
+RUN pip install --no-index --no-cache-dir --find-links /wheelhouse -c /wheelhouse/constraints.txt -r .kitforge-req.txt homeassistant==2026.12.0 home-assistant-frontend==20261125.4 --target /tmp/r && \
     pip freeze --path /tmp/r > /wheelhouse/requirements.lock && rm -rf /tmp/r
 RUN rm -rf .git
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor

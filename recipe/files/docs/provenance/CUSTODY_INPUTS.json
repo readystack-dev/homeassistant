@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "homeassistant",
   "repo": "https://github.com/home-assistant/core",
-  "ref": "2026.11.3",
-  "commit": "92da9f154079459b9e547126f9bd9fce726de16a",
+  "ref": "2026.12.0",
+  "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

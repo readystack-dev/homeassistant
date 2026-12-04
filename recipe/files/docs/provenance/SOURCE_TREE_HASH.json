@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "homeassistant",
   "repo": "https://github.com/home-assistant/core",
-  "ref": "2026.11.3",
-  "commit": "92da9f154079459b9e547126f9bd9fce726de16a",
-  "tree_listing_sha256": "083b0a743aa1bcd1a49a4d52fefa63cefd9ac717488e55378fab540ee2a4ae3b",
-  "file_count": 30212
+  "ref": "2026.12.0",
+  "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
+  "tree_listing_sha256": "bb5884174b1be09a85a67587bbb3e82bcbfe5389591b21b0fa7437937e40af33",
+  "file_count": 31318
 }
