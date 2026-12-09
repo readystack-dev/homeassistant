@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "homeassistant",
-  "image": "readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r1",
+  "image": "readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/home-assistant/core",
@@ -39,25 +39,15 @@
       "libssl-dev"
     ],
     "_build_packages_note": "Ubuntu 24.04 names, verified with apt-get -s on ubuntu:24.04 (2026-10-10): libc6-dev (libc-dev is only a virtual package on Ubuntu), libturbojpeg0-dev. The compilers are needed: of the 115 resolved packages, four are sdists for cp314 -- pymicro-vad and pyspeex-noise (C++ extensions, built against the source-built CPython's headers), PyTurboJPEG and PyRIC (pure Python). PyTurboJPEG dlopens libturbojpeg at RUNTIME, hence libturbojpeg in runtime_packages. The CPython build's own packages are gen_dockerfile.PY_SRC_BUILD_PKGS (vendored as debs; this list is the wheel build's), formerly python_runtime.build_packages.",
-    "source_date_epoch": 1796330889,
-    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r1 was cut (2026-12-03T20:48:09Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
+    "source_date_epoch": 1796768877,
+    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r2 was cut (2026-12-08T22:27:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
     "_version_note": "2026.11.0 is the LATEST GA (GitHub release published 2026-11-05, tag commit 2026-11-04; a new minor line, so new handbooks are written; tags 2026.11.0bN are betas) -- CalVer, NO leading 'v'. pyproject.toml requires-python is >=3.14.2. pip_constraints_url (and its sha256), extra_pip, the frontend pin and any source.wheel_requires_overrides (the homeassistant wheel's sha256) must be retargeted in lockstep with source.ref. 2026.11.0 vs 2026.10.4 in the install set (requirements.txt, package_constraints.txt, the frontend manifest, pyproject.toml and PyPI read at both tags, 2026-11-08): Pillow 12.3.0 -> 13.0.0, httpx 0.28.1 -> httpx2 2.14.0 (httpx and httpcore stay pinned for libraries that still import them), new pins pyserial==3.5 and truststore==0.10.4 (homeassistant/__init__.py keeps certifi for TLS: setup_certifi_ssl_context), cryptography 50.0.1 -> 50.0.2, uv 0.13.5 -> 0.13.6, pycares==5.0.1 -> >=5.2.1, srptools<2, home-assistant-frontend 20260930.5 -> 20261028.4; certifi>=2021.5.30 unchanged. Every compiled package that moved (orjson 3.13.0, pycares 5.2.1, zeroconf 0.152.0, pydantic-core 2.50.1, cryptography 50.0.2) has a cp314/abi3 manylinux x86_64 wheel on PyPI.",
     "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
     "python_runtime": {
       "provider": "ubuntu-source",
-      "version": "3.14.10",
-      "sha256": "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
-      "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the patch file is fetched in the vendor stage, pinned by sha256, shipped in vendored/python/ and applied again in the offline build, so a customer's rebuild carries it). Drop the patch when the pin moves to a release that contains it against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release.",
-      "patches": [
-        {
-          "name": "cpython-3.14.10-7d9da92-fips-hashlib.diff",
-          "url": "https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.diff",
-          "sha256": "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d",
-          "commit": "7d9da9208fc3dc126bebca6844dfe312afc43c34",
-          "python_version": "3.14.10",
-          "why": "CVE-2026-119170 is a hashlib FIPS-property regression in CPython 3.14.10 only; python.org has released no 3.14.11, so the fix is taken as upstream's own commit 7d9da92 from the 3.14 branch (gh-160923 / PR #160984, 2026-11-06), applied unmodified before configure. Owner policy 2026-11-17: apply upstream's exact fix commit ourselves rather than wait, and never hand-write a fix. The sha256 is of the commit's .diff as GitHub serves it (read 2026-11-17)."
-        }
-      ]
+      "version": "3.14.11",
+      "sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+      "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the patch file is fetched in the vendor stage, pinned by sha256, shipped in vendored/python/ and applied again in the offline build, so a customer's rebuild carries it). Drop the patch when the pin moves to a release that contains it against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release."
     },
     "commit_epoch": 1796237741,
     "source_date_epoch_basis": "release-cut"

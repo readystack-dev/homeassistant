@@ -1,26 +1,23 @@
 # GENERATED L-009 hermetic Python build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned base from BASE_IMAGE_DIGESTS.lock; vendored wheelhouse + source + debs from Dockerfile.vendor.
 # pydeps sub-stage installs the wheelhouse offline; COPY /deps /usr/local keeps pip OUT of the runtime SBOM.
-# CPython 3.14.10 COMPILED HERE, offline, from python.org's tarball (sha256 re-checked) and the vendored
+# CPython 3.14.11 COMPILED HERE, offline, from python.org's tarball (sha256 re-checked) and the vendored
 # build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries (debs the scan
 # sees, apt fixes). The runtime takes /usr/local from this stage and none of the toolchain.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796330889
+ARG SOURCE_DATE_EPOCH=1796768877
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/python/debs/ /tmp/cpython-debs/
-COPY vendored/python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
-COPY vendored/python/cpython-3.14.10-7d9da92-fips-hashlib.diff /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff
+COPY vendored/python/Python-3.14.11.tar.xz /tmp/Python-3.14.11.tar.xz
 RUN set --; for f in /tmp/cpython-debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
     for pass in 1 2 3 4 5; do [ $# -eq 0 ] || dpkg -i --skip-same-version "$@" >/dev/null 2>&1 && break; done; \
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     : "${SOURCE_DATE_EPOCH:?the CPython build needs SOURCE_DATE_EPOCH}" && \
-    echo "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032  /tmp/Python-3.14.10.tar.xz" | sha256sum -c - && \
-    mkdir -p /usr/src/python && tar -xJf /tmp/Python-3.14.10.tar.xz -C /usr/src/python --strip-components=1 --no-same-owner && \
-    echo "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d  /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff" | sha256sum -c - && \
-    patch -p1 --no-backup-if-mismatch -d /usr/src/python -i /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff && rm -f /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff && \
-    rm -rf /tmp/cpython-debs /tmp/Python-3.14.10.tar.xz && cd /usr/src/python && \
+    echo "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335  /tmp/Python-3.14.11.tar.xz" | sha256sum -c - && \
+    mkdir -p /usr/src/python && tar -xJf /tmp/Python-3.14.11.tar.xz -C /usr/src/python --strip-components=1 --no-same-owner && \
+    rm -rf /tmp/cpython-debs /tmp/Python-3.14.11.tar.xz && cd /usr/src/python && \
     export DEB_BUILD_MAINT_OPTIONS=optimize=-lto && \
     PYCF="$(dpkg-buildflags --get CFLAGS) $(dpkg-buildflags --get CPPFLAGS)" && PYLD="$(dpkg-buildflags --get LDFLAGS)" && \
     ./configure --build=x86_64-linux-gnu --prefix=/usr/local --enable-shared --enable-loadable-sqlite-extensions --enable-option-checking=fatal --disable-test-modules --without-static-libpython --with-ensurepip=install --with-system-expat --without-system-libmpdec --with-dbmliborder= py_cv_module__dbm=n/a py_cv_module__gdbm=n/a py_cv_module__tkinter=n/a && \
@@ -47,7 +44,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     ldconfig && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1796330889
+ARG SOURCE_DATE_EPOCH=1796768877
 RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homeassistant && \
     mkdir -p /config && chown -R homeassistant:homeassistant /config && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -56,7 +53,7 @@ RUN groupadd -r homeassistant && useradd -r -g homeassistant -d /config -m homea
 COPY --from=pydeps /deps /usr/local
 RUN rm -rf /usr/local/lib/python3.14/site-packages/pip /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.14; chown -R homeassistant:homeassistant /config /usr/local
 LABEL org.opencontainers.image.title="Home Assistant"
-LABEL org.opencontainers.image.version="2026.12.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="2026.12.0-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.licenses="Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND GPL-2.0-or-later"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/homeassistant"
 LABEL org.opencontainers.image.description="Open source home automation that puts local control and privacy first"

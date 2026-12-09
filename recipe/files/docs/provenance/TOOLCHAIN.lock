@@ -9,10 +9,20 @@
       "min_version": "0.10.6-2ubuntu0.6",
       "package": "libssh-gcrypt-4",
       "reason": "USN-9187-1: libssh-gcrypt-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    },
+    {
+      "min_version": "2.6.1-2ubuntu0.9",
+      "package": "libexpat1",
+      "reason": "CVE-2026-141595, UBUNTU-CVE-2026-139881, UBUNTU-CVE-2026-141595, UBUNTU-CVE-2026-141596 \u2026: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.9"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.3",
+      "package": "libicu74",
+      "reason": "UBUNTU-CVE-2025-5222, USN-9584-1: libicu74 74.2-1ubuntu3.2 -> 74.2-1ubuntu3.3"
     }
   ],
   "build_method": "source-rebuild-python",
-  "chain_id": 1445,
+  "chain_id": 1505,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -76,28 +86,18 @@
       "--prefer-binary"
     ],
     "python_runtime": {
-      "patches": [
-        {
-          "commit": "7d9da9208fc3dc126bebca6844dfe312afc43c34",
-          "name": "cpython-3.14.10-7d9da92-fips-hashlib.diff",
-          "python_version": "3.14.10",
-          "sha256": "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d",
-          "url": "https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.diff",
-          "why": "CVE-2026-119170 is a hashlib FIPS-property regression in CPython 3.14.10 only; python.org has released no 3.14.11, so the fix is taken as upstream's own commit 7d9da92 from the 3.14 branch (gh-160923 / PR #160984, 2026-11-06), applied unmodified before configure. Owner policy 2026-11-17: apply upstream's exact fix commit ourselves rather than wait, and never hand-write a fix. The sha256 is of the commit's .diff as GitHub serves it (read 2026-11-17)."
-        }
-      ],
       "provider": "ubuntu-source",
-      "sha256": "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
-      "version": "3.14.10"
+      "sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+      "version": "3.14.11"
     },
     "python_version": "3.14",
     "ref": "2026.12.0",
     "repo": "https://github.com/home-assistant/core",
     "requirements_exclude": [],
     "requirements_file": "requirements.txt",
-    "source_date_epoch": 1796330889,
+    "source_date_epoch": 1796768877,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r1 was cut (2026-12-03T20:48:09Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r2 was cut (2026-12-08T22:27:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
     "wheel_requires_overrides": []
   },
   "version": "2026.12.0"
