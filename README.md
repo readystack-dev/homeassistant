@@ -2,7 +2,7 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fhomeassistant-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/homeassistant) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/homeassistant)](https://hub.docker.com/r/readystack/homeassistant) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/homeassistant) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fhomeassistant-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/homeassistant) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/homeassistant)](https://hub.docker.com/r/readystack/homeassistant) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/homeassistant) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # Home Assistant: ReadyStack build kit
 
@@ -33,7 +33,6 @@ From the upstream project's own description: https://github.com/home-assistant/c
 
 - Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 207 packages with copyleft licences (GPL, LGPL, MPL), 203 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`homeassistant`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
 - Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
