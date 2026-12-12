@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "homeassistant",
-  "image": "readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r2",
+  "image": "readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/home-assistant/core",
@@ -39,8 +39,8 @@
       "libssl-dev"
     ],
     "_build_packages_note": "Ubuntu 24.04 names, verified with apt-get -s on ubuntu:24.04 (2026-10-10): libc6-dev (libc-dev is only a virtual package on Ubuntu), libturbojpeg0-dev. The compilers are needed: of the 115 resolved packages, four are sdists for cp314 -- pymicro-vad and pyspeex-noise (C++ extensions, built against the source-built CPython's headers), PyTurboJPEG and PyRIC (pure Python). PyTurboJPEG dlopens libturbojpeg at RUNTIME, hence libturbojpeg in runtime_packages. The CPython build's own packages are gen_dockerfile.PY_SRC_BUILD_PKGS (vendored as debs; this list is the wheel build's), formerly python_runtime.build_packages.",
-    "source_date_epoch": 1796768877,
-    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r2 was cut (2026-12-08T22:27:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
+    "source_date_epoch": 1796997728,
+    "source_date_epoch_provenance": "the time release 2026.12.0-CE-ubuntu24.04-r3 was cut (2026-12-11T14:02:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7574142344f5, dated 2026-12-02T18:55:41Z (source.commit_epoch).",
     "_version_note": "2026.11.0 is the LATEST GA (GitHub release published 2026-11-05, tag commit 2026-11-04; a new minor line, so new handbooks are written; tags 2026.11.0bN are betas) -- CalVer, NO leading 'v'. pyproject.toml requires-python is >=3.14.2. pip_constraints_url (and its sha256), extra_pip, the frontend pin and any source.wheel_requires_overrides (the homeassistant wheel's sha256) must be retargeted in lockstep with source.ref. 2026.11.0 vs 2026.10.4 in the install set (requirements.txt, package_constraints.txt, the frontend manifest, pyproject.toml and PyPI read at both tags, 2026-11-08): Pillow 12.3.0 -> 13.0.0, httpx 0.28.1 -> httpx2 2.14.0 (httpx and httpcore stay pinned for libraries that still import them), new pins pyserial==3.5 and truststore==0.10.4 (homeassistant/__init__.py keeps certifi for TLS: setup_certifi_ssl_context), cryptography 50.0.1 -> 50.0.2, uv 0.13.5 -> 0.13.6, pycares==5.0.1 -> >=5.2.1, srptools<2, home-assistant-frontend 20260930.5 -> 20261028.4; certifi>=2021.5.30 unchanged. Every compiled package that moved (orjson 3.13.0, pycares 5.2.1, zeroconf 0.152.0, pydantic-core 2.50.1, cryptography 50.0.2) has a cp314/abi3 manylinux x86_64 wheel on PyPI.",
     "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
     "python_runtime": {

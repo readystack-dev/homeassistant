@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:953304ea10da6e8946741bdeb074ab73b5d14e79e20b14058ff7c60be333c818
-config_digest=sha256:10c5ff94f1140db64ac18112b8c17a22a15d1815d6fc1c7ee62788d03afe78e5
-tag=readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:545fb9c53535eca5cc1d21ebdee24bb8dc4f187122738a2fa42a7c0f8a6a94b0
+config_digest=sha256:f386d69d04a4cfe7f13e3e21acf05b70df581889e0ffc6bebd78ffe021eefe62
+tag=readystack/homeassistant:2026.12.0-CE-ubuntu24.04-r3
 probe_port=8123
 probe_path=/manifest.json
 probe_timeout=180
